@@ -1,0 +1,1 @@
+{"name":"mbdpl-client-demo","private":true,"type":"module","workspaces":["client","server"],"scripts":{"build":"npm run build -w client","dev":"npm run dev -w client","api":"node server/src/local.js"}}
