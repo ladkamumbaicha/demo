@@ -45,3 +45,15 @@ Admin → Players → Delete player (also in Edit). The deletion is authenticate
 - The sold tracker reflects currently sold roster records, not deleted players. Team cards show spent, remaining and total funds. CSV export is Excel-compatible, not an XLSX file.
 - Existing MongoDB state ID and collections are unchanged. This release does not import the reference site's data or authentication system, and does not implement group-based phases or separate team logins.
 - Reference page structure was inspected, but its populated public view was unavailable because public read access was blocked. The design is an adaptation, not a pixel-exact reproduction.
+
+## Simplified client auction desk (latest UI)
+
+The public homepage has one visible action: **Admin Panel**. After a successful PIN login, the Auction desk opens directly. Use **Players** to add, edit or delete player records and **Teams** to edit franchise names and owners. Return to **Auction desk** to operate the auction.
+
+1. Search an available player by roster number or name, choose the player, and click **Start selected player** (or **Start next available**).
+2. Tap a full-name team row. The form suggests the opening price or a ₹1,000 increase if affordable. Quick buttons add ₹1,000, ₹2,000, ₹3,000 or ₹4,000 to the current bid; unaffordable increments are disabled. Custom totals remain available. Click **Confirm bid**. Public and admin team squads are shown one team per row.
+3. Click **Sell** to sell to the recorded leading team at the current bid, or **Mark unsold**, and confirm the result. Select the next player. A player with an existing bid cannot be cleared or changed.
+
+The right-hand column displays the latest price, team balances, player counts and recent bids. On smaller screens these sections stack below the controls. Sound is enabled from the admin header with one click (browser audio policy); the public screen is intentionally button-free apart from Admin Panel. Use **Open public screen** to show the live view on another screen. The reset control is tucked under Other controls and requires typing RESET; the existing server reset rule restores each purse to ₹100,000. It is disabled while a player is active.
+
+No environment or database migration is needed for this UI-only update. Keep existing production credentials private. Local unit tests and syntax checks passed; browser integration checks are supplied but must run where dependencies and MongoDB are available.
