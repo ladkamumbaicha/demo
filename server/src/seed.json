@@ -4,7 +4,7 @@
     "short": "MBDPL",
     "season": "SEASON 1",
     "tagline": "One community. One trophy. One champion.",
-    "status": "DEMO SEASON",
+    "status": "REGISTRATION OPEN",
     "venue": "Mira Bhayandar, Maharashtra",
     "budget": 100000,
     "currency": "\u20b9"
@@ -15,7 +15,7 @@
       "name": "Mira Royals",
       "short": "MR",
       "color": "#237bff",
-      "owner": "Demo Owner 1",
+      "owner": "",
       "purse": 100000,
       "played": 0,
       "won": 0,
@@ -28,7 +28,7 @@
       "name": "Bhayandar Kings",
       "short": "BK",
       "color": "#e7b957",
-      "owner": "Demo Owner 2",
+      "owner": "",
       "purse": 100000,
       "played": 0,
       "won": 0,
@@ -41,7 +41,7 @@
       "name": "Darji Warriors",
       "short": "DW",
       "color": "#8b6cff",
-      "owner": "Demo Owner 3",
+      "owner": "",
       "purse": 100000,
       "played": 0,
       "won": 0,
@@ -54,7 +54,7 @@
       "name": "Mira Strikers",
       "short": "MS",
       "color": "#22c99a",
-      "owner": "Demo Owner 4",
+      "owner": "",
       "purse": 100000,
       "played": 0,
       "won": 0,
@@ -67,7 +67,7 @@
       "name": "Coastal Challengers",
       "short": "CC",
       "color": "#ff7766",
-      "owner": "Demo Owner 5",
+      "owner": "",
       "purse": 100000,
       "played": 0,
       "won": 0,
@@ -80,7 +80,7 @@
       "name": "Royal Titans",
       "short": "RT",
       "color": "#52caff",
-      "owner": "Demo Owner 6",
+      "owner": "",
       "purse": 100000,
       "played": 0,
       "won": 0,
@@ -89,147 +89,15 @@
       "nrr": "0.00"
     }
   ],
-  "players": [
-    {
-      "id": "p1",
-      "name": "Virat Kohli",
-      "role": "Batter",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p2",
-      "name": "Rohit Sharma",
-      "role": "Batter",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p3",
-      "name": "Jasprit Bumrah",
-      "role": "Bowler",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p4",
-      "name": "Hardik Pandya",
-      "role": "All-rounder",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p5",
-      "name": "Suryakumar Yadav",
-      "role": "Batter",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p6",
-      "name": "Ravindra Jadeja",
-      "role": "All-rounder",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p7",
-      "name": "Rishabh Pant",
-      "role": "Wicketkeeper",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p8",
-      "name": "Shubman Gill",
-      "role": "Batter",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    },
-    {
-      "id": "p9",
-      "name": "Mohammed Siraj",
-      "role": "Bowler",
-      "team": "",
-      "base": 3000,
-      "sold": 0,
-      "status": "AVAILABLE"
-    }
-  ],
-  "matches": [
-    {
-      "id": "m1",
-      "round": "DEMO MATCH 01",
-      "date": "2027-01-17",
-      "time": "10:00 AM",
-      "venue": "Demo venue \u2014 TBC",
-      "a": "t1",
-      "b": "t2",
-      "scoreA": "\u2014",
-      "scoreB": "\u2014",
-      "result": "",
-      "status": "UPCOMING"
-    },
-    {
-      "id": "m2",
-      "round": "DEMO MATCH 02",
-      "date": "2027-01-17",
-      "time": "11:00 AM",
-      "venue": "Demo venue \u2014 TBC",
-      "a": "t3",
-      "b": "t4",
-      "scoreA": "\u2014",
-      "scoreB": "\u2014",
-      "result": "",
-      "status": "UPCOMING"
-    },
-    {
-      "id": "m3",
-      "round": "DEMO MATCH 03",
-      "date": "2027-01-17",
-      "time": "12:00 AM",
-      "venue": "Demo venue \u2014 TBC",
-      "a": "t5",
-      "b": "t6",
-      "scoreA": "\u2014",
-      "scoreB": "\u2014",
-      "result": "",
-      "status": "UPCOMING"
-    }
-  ],
+  "players": [],
+  "matches": [],
   "auction": {
     "active": false,
-    "currentPlayer": "p1",
+    "currentPlayer": "",
     "currentBid": 3000,
     "bidTeam": "",
     "history": []
   },
-  "announcements": [
-    "Welcome to MBDPL Season 1.",
-    "Illustrative demo profiles only; no actual participation or endorsement is implied."
-  ],
-  "gallery": [
-    {
-      "id": "logo",
-      "url": "/logo.webp",
-      "publicId": "",
-      "caption": "Official league artwork"
-    }
-  ]
+  "announcements": [],
+  "gallery": []
 }
