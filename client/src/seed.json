@@ -96,7 +96,8 @@
     "currentPlayer": "",
     "currentBid": 3000,
     "bidTeam": "",
-    "history": []
+    "history": [],
+    "events": []
   },
   "announcements": [],
   "gallery": []

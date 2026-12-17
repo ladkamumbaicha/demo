@@ -13,5 +13,11 @@ await page.getByRole('button',{name:'Teams',exact:true}).click();await page.getB
 if(viewport.width<=760)await page.getByRole('button',{name:'Menu',exact:true}).click();
 await page.getByRole('button',{name:'Admin login'}).click();await page.getByLabel('Admin PIN').fill(process.env.ADMIN_PIN);await page.getByRole('button',{name:'Continue to admin'}).click();await page.getByRole('heading',{name:'Manage your league'}).waitFor();
 await page.getByRole('button',{name:'Add / edit players'}).click();await page.getByRole('heading',{name:'Player directory'}).waitFor();await page.getByRole('button',{name:'Add player'}).click();await page.getByLabel('Player name').fill('Browser check');assert.equal(await page.getByLabel('Player name').inputValue(),'Browser check');
+if(name==='chromium'&&viewport.width===1440){
+ await page.getByRole('button',{name:'Save changes'}).click();await page.locator('.edit-modal').waitFor({state:'hidden'});await page.getByRole('button',{name:'Auction Room',exact:true}).click();await page.getByRole('button',{name:'Next player',exact:true}).click();await page.getByText('BIDDING LIVE',{exact:true}).waitFor();
+ const observer=await context.newPage();await observer.goto(base);await observer.getByText('BIDDING LIVE',{exact:true}).waitFor();await observer.getByRole('button',{name:'Enable sound'}).click();await observer.getByRole('button',{name:'Sound on'}).waitFor();
+ await page.getByLabel('Choose team').selectOption('t1');await page.getByLabel('Custom total bid (₹)').fill('4321');await page.getByRole('button',{name:'Confirm bid · ₹4,321'}).click();await observer.locator('.bid-amount').getByText('₹4,321',{exact:true}).waitFor();
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Confirm sold'}).click();await observer.locator('.sale-result').waitFor();assert.equal(await observer.locator('.sale-price').textContent(),'₹4,321');await observer.close();
+}
 assert.deepEqual(errors,[]);console.log(`${name} ${viewport.width}x${viewport.height}: PASS`);
 }finally{await context.close()}}}finally{await browser.close()}}

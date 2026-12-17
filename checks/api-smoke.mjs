@@ -20,9 +20,9 @@ state.players.push({id:'ci-player',name:'CI Player',role:'Batter',photoUrl});
 state=(await request('/api/state',{method:'PUT',token,body:state})).data;
 assert.equal(state.players[0].photoUrl,photoUrl);
 await request('/api/state',{method:'PUT',token,body:{...state,revision:state.revision-1},status:409});
-async function action(action,team,increment){state=(await request('/api/auction',{method:'POST',token,body:{action,team,increment,revision:state.revision}})).data}
-await action('next');await action('bid','t1',1000);await action('sold');
-assert.equal(state.players[0].team,'t1');assert.equal(state.teams[0].purse,96000);
+async function action(action,team,amount){state=(await request('/api/auction',{method:'POST',token,body:{action,team,amount,revision:state.revision}})).data}
+assert.equal((await fetch(base+'/api/state?since='+state.revision)).status,204);const previousRevision=state.revision;await action('next');await action('bid','t1',4375);await action('sold');assert.deepEqual(state.auction.events.map(e=>e.type),['bid','sold']);assert.equal((await request('/api/state?since='+previousRevision)).revision,state.revision);
+assert.equal(state.players[0].team,'t1');assert.equal(state.teams[0].purse,95625);
 const persisted=await request('/api/state');assert.equal(persisted.players[0].status,'SOLD');assert.equal(persisted.players[0].photoUrl,photoUrl);
 await action('reset');state.players=[];state=(await request('/api/state',{method:'PUT',token,body:state})).data;assert.equal(state.players.length,0);
 console.log('API integration passed: login, authorization, photo upload/retrieval, persistence, revision conflict, bidding, sale and reset.');
