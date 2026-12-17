@@ -7,7 +7,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){const brow
 await page.goto(base);await page.getByRole('heading',{name:'Auction room',exact:true}).waitFor();
 assert.equal(await page.locator('.history-panel').count(),1);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow');
-assert.equal(await page.locator('.app').evaluate(e=>getComputedStyle(e).userSelect),'none');
+assert.equal(await page.locator('.app').evaluate(e=>getComputedStyle(e).userSelect),'text');
 if(viewport.width<=760)await page.getByRole('button',{name:'Menu',exact:true}).click();
 await page.getByRole('button',{name:'Teams',exact:true}).click();await page.getByRole('heading',{name:'Meet the teams'}).waitFor();assert.equal(await page.locator('.team-card').count(),6);
 if(viewport.width<=760)await page.getByRole('button',{name:'Menu',exact:true}).click();
@@ -17,7 +17,7 @@ if(name==='chromium'&&viewport.width===1440){
  await page.getByRole('button',{name:'Save changes'}).click();await page.locator('.edit-modal').waitFor({state:'hidden'});await page.getByRole('button',{name:'Auction Room',exact:true}).click();await page.getByRole('button',{name:'Next player',exact:true}).click();await page.getByText('BIDDING LIVE',{exact:true}).waitFor();
  const observer=await context.newPage();await observer.goto(base);await observer.getByText('BIDDING LIVE',{exact:true}).waitFor();await observer.getByRole('button',{name:'Enable sound'}).click();await observer.getByRole('button',{name:'Sound on'}).waitFor();
  await page.getByLabel('Choose team').selectOption('t1');await page.getByLabel('Custom total bid (₹)').fill('4321');await page.getByRole('button',{name:'Confirm bid · ₹4,321'}).click();await observer.locator('.bid-amount').getByText('₹4,321',{exact:true}).waitFor();
- page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Confirm sold'}).click();await observer.locator('.sale-result').waitFor();assert.equal(await observer.locator('.sale-price').textContent(),'₹4,321');await observer.close();
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Confirm sold'}).click();await observer.locator('.sale-result').waitFor();assert.equal(await observer.locator('.sale-price').textContent(),'₹4,321');await observer.close();await page.getByRole('button',{name:'Players',exact:true}).click();await page.getByRole('button',{name:'Delete player',exact:true}).waitFor();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Delete player',exact:true}).click();await page.getByText('0 PLAYERS',{exact:true}).waitFor();
 }
 assert.deepEqual(errors,[]);console.log(`${name} ${viewport.width}x${viewport.height}: PASS`);
 }finally{await context.close()}}}finally{await browser.close()}}

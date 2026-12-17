@@ -24,5 +24,13 @@ async function action(action,team,amount){state=(await request('/api/auction',{m
 assert.equal((await fetch(base+'/api/state?since='+state.revision)).status,204);const previousRevision=state.revision;await action('next');await action('bid','t1',4375);await action('sold');assert.deepEqual(state.auction.events.map(e=>e.type),['bid','sold']);assert.equal((await request('/api/state?since='+previousRevision)).revision,state.revision);
 assert.equal(state.players[0].team,'t1');assert.equal(state.teams[0].purse,95625);
 const persisted=await request('/api/state');assert.equal(persisted.players[0].status,'SOLD');assert.equal(persisted.players[0].photoUrl,photoUrl);
-await action('reset');state.players=[];state=(await request('/api/state',{method:'PUT',token,body:state})).data;assert.equal(state.players.length,0);
+// Dedicated deletion restores the sold amount and leaves event history intact.
+state=(await request('/api/players/delete',{method:'POST',token,body:{id:'ci-player',revision:state.revision}})).data;assert.equal(state.players.length,0);assert.equal(state.teams[0].purse,100000);assert.equal(state.auction.events.length,2);
+await action('reset');
+// Create a legacy dangling reference directly in disposable Mongo, then ensure unrelated edits work.
+const {default:mongoose}=await import('mongoose');await mongoose.connect(process.env.MONGODB_URI);
+try{await mongoose.connection.collection('states').updateOne({_id:'ci-test'},{$push:{'data.players':{id:'old',name:'Old photo',role:'Batter',status:'AVAILABLE',photoUrl:'/api/photos/'+'a'.repeat(64)}} ,$inc:{revision:1}})}finally{await mongoose.disconnect()}
+state=await request('/api/state');state.players.push({id:'new',name:'New photo',role:'Batter',photoUrl});state=(await request('/api/state',{method:'PUT',token,body:state})).data;assert.equal(state.players.length,2);
+const bad=structuredClone(state);bad.players[1].photoUrl='/api/photos/'+'b'.repeat(64);await request('/api/state',{method:'PUT',token,body:bad,status:400});
+await action('next');await request('/api/players/delete',{method:'POST',token,body:{id:'old',revision:state.revision},status:409});await action('unsold');for(const id of ['old','new'])state=(await request('/api/players/delete',{method:'POST',token,body:{id,revision:state.revision}})).data;await action('reset');assert.equal(state.players.length,0);
 console.log('API integration passed: login, authorization, photo upload/retrieval, persistence, revision conflict, bidding, sale and reset.');
