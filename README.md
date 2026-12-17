@@ -57,3 +57,9 @@ The public homepage has one visible action: **Admin Panel**. After a successful 
 The right-hand column displays the latest price, team balances, player counts and recent bids. On smaller screens these sections stack below the controls. Sound is enabled from the admin header with one click (browser audio policy); the public screen is intentionally button-free apart from Admin Panel. Use **Open public screen** to show the live view on another screen. The reset control is tucked under Other controls and requires typing RESET; the existing server reset rule restores each purse to ₹100,000. It is disabled while a player is active.
 
 No environment or database migration is needed for this UI-only update. Keep existing production credentials private. Local unit tests and syntax checks passed; browser integration checks are supplied but must run where dependencies and MongoDB are available.
+
+### Public auction layout
+The live auction stage is the first content section, followed by team purse, auction statistics, sold tracker, recent team bids and team squads. This order applies to the normal and broadcast views at all screen widths.
+
+### Squad directory styling
+Teams remain in a full-width vertical list. Each team shows a coloured outline monogram, full name, owner (if set), player count, spent and remaining purse, budget-used bar, and a numbered roster with photo, role and sale price. No team-colour background or catalogue tiles are used. Public section order and admin bidding remain unchanged.
