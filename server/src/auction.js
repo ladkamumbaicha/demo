@@ -4,9 +4,10 @@ const seed=JSON.parse(readFileSync(new URL('./seed.json',import.meta.url)))
 function fail(message){throw Object.assign(Error(message),{status:400})}
 function record(a,type,p,team,amount){const event={id:randomUUID(),type,playerId:p.id,player:p.name,team,amount,at:new Date().toISOString()};a.events=[...(a.events||[]),event].slice(-50);return event}
 export function applyAuction(d,command){
- const a=d.auction;const {action,team,increment,amount}=command;const p=d.players.find(x=>x.id===a.currentPlayer)
+ const a=d.auction;const {action,team,increment,amount,playerId}=command;const p=d.players.find(x=>x.id===a.currentPlayer)
  if(action==='reset'){for(const t of d.teams)t.purse=100000;for(const x of d.players)Object.assign(x,{status:'AVAILABLE',team:'',sold:0});d.auction=structuredClone(seed.auction);return d}
- if(action==='next'){if(a.active)fail('Finish current player first');const x=d.players.find(x=>x.status==='AVAILABLE');if(!x)fail('No available players');Object.assign(a,{active:true,currentPlayer:x.id,currentBid:x.base||3000,bidTeam:''});return d}
+ if(action==='next'){if(a.active)fail('Finish current player first');const x=playerId===undefined?d.players.find(x=>x.status==='AVAILABLE'):d.players.find(x=>x.id===playerId&&x.status==='AVAILABLE');if(!x)fail(playerId===undefined?'No available players':'Selected player is not available');Object.assign(a,{active:true,currentPlayer:x.id,currentBid:x.base||3000,bidTeam:''});return d}
+ if(action==='clear'){if(a.active&&a.bidTeam)fail('Finish the current auction before clearing a stage with bids');Object.assign(a,{active:false,currentPlayer:'',currentBid:0,bidTeam:''});return d}
  if(!a.active||!p||p.status!=='AVAILABLE')fail('No active player')
  if(action==='bid'){
   const t=d.teams.find(x=>x.id===team);const total=amount===undefined?([1000,2000].includes(increment)?a.currentBid+increment:NaN):amount;

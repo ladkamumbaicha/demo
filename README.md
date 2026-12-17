@@ -37,3 +37,11 @@ For a live non-destructive check, open `/api/health` and `/api/state`; then sign
 ## Photo recovery and player deletion update
 Existing broken photo references do not prevent other player edits; new references must exist in MongoDB. Reupload a missing image in the editor or remove its reference. The upload checks that its public image endpoint responds before saving. Missing photos display initials. The original image cannot be recovered if its bytes are missing.
 Admin → Players → Delete player (also in Edit). The deletion is authenticated, confirmed, revision-checked and atomic. Deleting a sold player returns its recorded sale price to the team purse, removes the player from the squad and retains prior bids/sales as history. Active players cannot be deleted until their auction is closed. Photo blobs are retained for deduplication; deletion removes the player record, not the blob. No database reset or environment variable changes are required.
+
+## Broadcast layout (reference-inspired)
+- Open `/?live=1` for the large public broadcast; use Exit zoom to return to navigation. No player groups or group filters are used.
+- Admin can bring an available player by current roster number or exact name, or use Next player. Roster numbers follow current list order and can change after deletion. Clear stage is only allowed before any bid, or after the sale/unsold decision.
+- Individual opening prices can be edited before auction; quick bids and custom totals still enforce team funds.
+- The sold tracker reflects currently sold roster records, not deleted players. Team cards show spent, remaining and total funds. CSV export is Excel-compatible, not an XLSX file.
+- Existing MongoDB state ID and collections are unchanged. This release does not import the reference site's data or authentication system, and does not implement group-based phases or separate team logins.
+- Reference page structure was inspected, but its populated public view was unavailable because public read access was blocked. The design is an adaptation, not a pixel-exact reproduction.
