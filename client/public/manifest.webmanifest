@@ -1,14 +1,13 @@
 {
   "id": "/",
-  "name": "Mira Bhayandar Darji Premier League Season 1",
+  "name": "MBDPL Season 1 Player Auction",
   "short_name": "MBDPL S1",
-  "description": "Official tournament hub and live auction",
+  "description": "Official live player auction and team squads",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  
-  "background_color": "#071326",
-  "theme_color": "#071326",
+  "background_color": "#eef2f7",
+  "theme_color": "#0a1932",
   "icons": [
     {
       "src": "/icons/icon-192.png",
