@@ -6,11 +6,25 @@ Mira Bhayandar Darji Premier League's public website is a focused live player au
 
 - Public live stage with player portrait, role, base price, current bid, leading team and confirmed sold/unsold result.
 - Public team purse table, auction registration/sale stats, sold-player tracker, recent bid history, and one-team-per-row squads with player photos, auction prices and budget progress. Only the Admin Panel button is available to the public.
-- Secure administrator sign-in and operator desk: select a player, select a team by full name, enter a custom total or use +₹1,000 / +₹2,000 / +₹3,000 / +₹4,000, confirm bid, then sell or mark unsold. The server enforces purse limits, valid bidding, and revision checks.
+- Secure administrator sign-in and operator desk: select a player, select a team by full name, enter a custom total or use +₹1,000 / +₹2,000 / +₹3,000 / +₹5,000, confirm bid, then sell or mark unsold. The server enforces purse limits, valid bidding, and revision checks.
 - Admin player create/edit/delete, team editing, full-screen player photo, roster CSV export and protected auction reset. Sound is opt-in for the operator; cricket bid and sale WAV sounds are bundled.
 - Actual Express/Mongoose API and MongoDB persistence. Player photos are compressed and stored in MongoDB, not on Vercel's temporary filesystem.
 - Responsive UI, PWA manifest, icons and service worker. The original logo is retained. No new fictional players or fixtures are seeded.
 - Existing data schema, auction rules, ID and backend routes are preserved. Legacy fixture/gallery/announcement fields remain in MongoDB for compatibility; they have no public page or admin editor.
+
+## Official teams and quick bids
+
+The six official teams, in their existing ID order, are Rising Titans, Tufan, Mahadev Boys, Darji Strikers, Bhayandar Boys and Youth Power. Quick bid increases are +₹1,000, +₹2,000, +₹3,000 and +₹5,000.
+
+New databases start with these names. On the first API request after upgrading an existing database, a one-time, revision-checked migration changes the names and short codes for IDs t1 through t6, in that order. Player records, sold-player assignments, purses, owners, colors and auction history are preserved. Back up the existing state before deployment; subsequent team edits in the admin panel are respected. No database reset is necessary.
+
+## Re-auction unsold players
+
+The admin navigation now includes **Unsold players**. A player marked Unsold is saved in MongoDB and automatically appears in this searchable queue. Re-auctioning is enabled when there is no active auction and no first-round available player remaining. After finishing the last available player, the Auction desk also shows a direct **Re-auction unsold players** button.
+
+Choose any player in that queue to reopen the same normal bidding desk at their configured base price. The previous leading bid is cleared, while previous bid history and all team purse and squad data are retained. If the player sells, their final amount is deducted from the winning team's remaining purse and they leave the queue. If they are marked unsold again, they stay in the queue for another attempt. Changing an unsold player before a bid returns them to the same queue.
+
+Existing unsold MongoDB records work with this feature automatically. No new database or auction reset is required.
 
 ## Deploy to Vercel (one project)
 
@@ -70,15 +84,13 @@ New photos are compressed in the browser (up to 800 pixels and approximately 200
 
 No lifetime uptime guarantee can be made: maintain MongoDB storage/backups, hosting and domain renewals, quotas, monitoring, and dependency updates. Vercel functions execute on demand and MongoDB persists changes, so a long-running server process is not required. Test deployment connectivity and the complete auction on staging before the live event.
 
-### Verification performed for this redesign
+### Verification for this release
 
-- 18 of 18 Node unit tests passed.
+- 25 of 25 Node unit tests passed for this release, including re-auction gating, base price restart, purse protection, sale, repeat unsold and search.
 - Production Vite build passed.
-- Isolated Chromium UI workflow passed at 1440×900, 768×1024, 390×844 and 320×640, including admin login, player creation, quick bid, observer update, sale, squad assignment, and deletion/refund. Public screens were visually checked at desktop, tablet and phone widths.
+- Isolated Chromium tests passed at 1440, 390 and 320 pixels wide. They covered selecting an unsold player, opening a new round, watching the public view update, selling to a team, checking the purse, cancelling before bidding and marking a returning player unsold again.
 - Live Atlas/production credentials, external Vercel deployment, Firefox/WebKit integration and production image uploads were not verified here. The included CI and staging checks are provided for those steps. The isolated UI test does not use or modify the client's database.
 
 ### First-load and operator-console refresh
 
 The public landing screen now renders branded content immediately while the official state fetch starts in parallel with frontend assets. It displays actual team purses and live bids only after an official response. The optimized screen logo is approximately 54 KB (instead of 275 KB). API failures retry automatically, with visible paused status on stale data. The admin desk now groups the player/leading-bid summary, one-row-per-team bidding, custom/quick bid controls and protected sale actions into an operator console. Player directory supports status filtering and searching by roster number.
-
-Operator-console preview tests passed in isolated Chromium at 1440, 768, 390 and 320 pixels. The build and 18 unit tests passed. These are local UI and domain tests using intercepted test requests and the real pure auction engine; no real auction records were accessed or altered. Live MongoDB and Vercel deployment require separate verification.

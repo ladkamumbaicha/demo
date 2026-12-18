@@ -12,8 +12,8 @@
   "teams": [
     {
       "id": "t1",
-      "name": "Mira Royals",
-      "short": "MR",
+      "name": "Rising Titans",
+      "short": "RT",
       "color": "#237bff",
       "owner": "",
       "purse": 100000,
@@ -25,8 +25,8 @@
     },
     {
       "id": "t2",
-      "name": "Bhayandar Kings",
-      "short": "BK",
+      "name": "Tufan",
+      "short": "TF",
       "color": "#e7b957",
       "owner": "",
       "purse": 100000,
@@ -38,8 +38,8 @@
     },
     {
       "id": "t3",
-      "name": "Darji Warriors",
-      "short": "DW",
+      "name": "Mahadev Boys",
+      "short": "MB",
       "color": "#8b6cff",
       "owner": "",
       "purse": 100000,
@@ -51,8 +51,8 @@
     },
     {
       "id": "t4",
-      "name": "Mira Strikers",
-      "short": "MS",
+      "name": "Darji Strikers",
+      "short": "DS",
       "color": "#22c99a",
       "owner": "",
       "purse": 100000,
@@ -64,8 +64,8 @@
     },
     {
       "id": "t5",
-      "name": "Coastal Challengers",
-      "short": "CC",
+      "name": "Bhayandar Boys",
+      "short": "BB",
       "color": "#ff7766",
       "owner": "",
       "purse": 100000,
@@ -77,8 +77,8 @@
     },
     {
       "id": "t6",
-      "name": "Royal Titans",
-      "short": "RT",
+      "name": "Youth Power",
+      "short": "YP",
       "color": "#52caff",
       "owner": "",
       "purse": 100000,
@@ -93,6 +93,7 @@
   "matches": [],
   "auction": {
     "active": false,
+    "reauction": false,
     "currentPlayer": "",
     "currentBid": 3000,
     "bidTeam": "",
